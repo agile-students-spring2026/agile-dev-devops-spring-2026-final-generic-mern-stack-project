@@ -9,9 +9,9 @@
   max-width: 300px;
 }
 
-.input:focus {
+.mainInput:focus {
   outline: none;
-  box-shadow: 0 0 9px var(--pale-lavender);
+  box-shadow: 0 0 5px var(--pale-lavender);
 }
 
 .username,

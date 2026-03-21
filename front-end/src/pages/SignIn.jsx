@@ -1,7 +1,7 @@
-import Outline from "../../../my-react-app/front-end/src/components/Outline/Outline";
+import Outline from "../components/Outline/Outline";
 import styles from "./loginPages.module.css";
-import InfoInput from "../../../my-react-app/front-end/src/components/InfoInput/InfoInput";
-import Button from "../../../my-react-app/front-end/src/components/Button/Button";
+import InfoInput from "../components/InfoInput/InfoInput";
+import Button from "../components/Button/Button";
 import { Link } from "react-router-dom";
 
 function SignIn() {

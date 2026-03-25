@@ -1,0 +1,387 @@
+
+/* App-specific Layout */
+
+.app-container {
+  min-height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  box-sizing: border-box;
+  padding: 2rem 1rem;
+  background-color: #f5f5f5;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.app-title {
+  font-size: 2.5rem;
+  margin: 0;
+}
+
+.app-main {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  justify-content: center;
+}
+
+/* Screen header for editor and filters */
+
+.screen-header {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.app-logo {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.screen-title {
+  font-size: 1.25rem;
+  margin: 0;
+}
+
+/* Preview area shared by filter screens */
+
+.preview-box {
+  width: 100%;
+  max-width: 400px;
+  height: 220px;
+  border-radius: 12px;
+  border: 1px solid #1a1a1a;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+  box-sizing: border-box;
+}
+
+.preview-image {
+  max-width: 90%;
+  max-height: 90%;
+  object-fit: contain;
+}
+
+.image-editor-screen {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Shared Card Styles */
+
+.card {
+  width: 100%;
+  max-width: 400px;
+  padding: 2rem;
+  border-radius: 12px;
+  border: 1px solid #e0e0e0;
+  background-color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.card h2 {
+  font-size: 1.5rem;
+  margin: 0 0 1.5rem 0;
+  text-align: center;
+}
+
+/* Buttons – neutral black/white */
+
+.upload-button {
+  display: inline-block;
+  background-color: #646cff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 200ms ease;
+}
+
+.upload-button:hover {
+  background-color: #5a54d1;
+}
+
+.upload-button:active {
+  background-color: #4a44b1;
+}
+
+.btn-primary,
+.btn-secondary {
+  min-width: 90px;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  border: 1px solid #000000;
+  background-color: #ffffff;
+  color: #000000;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.btn-primary {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: #222222;
+}
+
+.btn-secondary:hover {
+  background-color: #f0f0f0;
+}
+
+.btn-secondary.active {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+/* Layout tweaks for Filter main buttons */
+
+.filter-main-buttons {
+  align-items: stretch;
+}
+
+.filter-main-buttons .btn-primary {
+  width: 100%;
+}
+
+.filter-main-buttons .btn-primary + .btn-primary {
+  margin-top: 0.75rem;
+}
+
+/* Sliders for color filters */
+
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background-color: #cccccc;
+  outline: none;
+}
+
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: #000000;
+  cursor: pointer;
+}
+
+input[type='range']::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: #000000;
+  cursor: pointer;
+}
+
+/* AddText form styles */
+.text-input {
+  width: 100%;
+  max-width: 280px;
+  padding: 0.5rem;
+  margin-bottom: 0.5rem;
+  border: 1px solid #1a1a1a;
+  border-radius: 4px;
+  font-family: inherit;
+}
+
+.form-group {
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.form-select {
+  padding: 0.25rem;
+  border: 1px solid #1a1a1a;
+  border-radius: 4px;
+  font-family: inherit;
+}
+
+.form-group .btn-secondary {
+  text-transform: capitalize;
+  margin: 0.1rem;
+}
+
+.preview-label {
+  color: #999;
+  font-size: 0.9rem;
+}
+
+.card-actions {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+/* Range Slider Wrapper */
+.slider-wrapper {
+  width: 100%;
+  max-width: 280px;
+  margin: 0.5rem auto;
+}
+
+/* Color Filters - Button Wrapper */
+.color-filters-actions {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+/* Preset Filters - Button Wrapper */
+.preset-filters-actions {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.preset-filters-button {
+  margin: 0.25rem;
+  text-transform: capitalize;
+}
+
+/* Image Editor */
+.image-editor-img {
+  max-width: 300px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+/* CreateNew file input */
+.hidden-file-input {
+  display: none;
+}
+
+/* Image Editor */
+.image-editor-container {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.image-editor-title {
+  font-size: 1.25rem;
+  margin: 0 0 1rem 0;
+  text-align: center;
+}
+
+.image-editor-actions {
+  align-items: stretch;
+  gap: 0;
+}
+
+.image-editor-actions .btn-primary {
+  width: 100%;
+  flex: 1;
+}
+
+.image-editor-actions .btn-primary + .btn-primary {
+  margin-top: 0.75rem;
+}
+.image-cropper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.cropper-container {
+  position: relative;
+  width: 100%;
+  max-width: 300px;
+  height: 300px;
+  border: 2px dashed #1a1a1a;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: #f9f9f9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cropper-image {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.crop-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.crop-box {
+  position: absolute;
+  border: 2px solid #646cff;
+  background-color: rgba(100, 108, 255, 0.1);
+  cursor: move;
+  pointer-events: auto;
+}
+
+.crop-handle {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background-color: #646cff;
+  border: 2px solid white;
+  border-radius: 50%;
+  pointer-events: auto;
+}
+
+.crop-handle[data-handle='nw'] {
+  cursor: nwse-resize;
+  transform: translate(-50%, -50%);
+}
+
+.crop-handle[data-handle='ne'] {
+  cursor: nesw-resize;
+  transform: translate(50%, -50%);
+}
+
+.crop-handle[data-handle='sw'] {
+  cursor: nesw-resize;
+  transform: translate(-50%, 50%);
+}
+
+.crop-handle[data-handle='se'] {
+  cursor: nwse-resize;
+  transform: translate(50%, 50%);
+}
+
+.cropper-info {
+  text-align: center;
+  font-size: 0.9rem;
+  color: #666;
+}

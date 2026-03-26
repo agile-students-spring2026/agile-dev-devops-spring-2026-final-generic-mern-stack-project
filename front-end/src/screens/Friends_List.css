@@ -1,0 +1,194 @@
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #efefef;
+}
+
+.friends-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  background: #efefef;
+}
+
+.friends-screen {
+  width: min(90vw, 900px);
+  min-height: 100vh;
+  min-width: 100vw;
+  background: #bdbdbd;   
+  display: flex;
+  flex-direction: column;
+}
+
+.friends-top {
+  background: #444444;
+  min-height: 180px;
+  display: flex;
+  align-items: center;
+  padding: 20px 16px;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.user-text {
+  margin-left: 28px;
+  color: white;
+  font-weight: bold;
+  line-height: 1.1;
+}
+
+.username,
+.userid {
+  font-size: 32px;
+}
+
+.close-btn {
+  position: absolute;
+  top: 18px;
+  right: 16px;
+  width: 50px;
+  height: 50px;
+  border: none;
+  border-radius: 50%;
+  background: black;
+  color: white;
+  font-size: 32px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.friends-search-row {
+  background: #bdbdbd;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  box-sizing: border-box;
+}
+
+.friends-title {
+  font-size: 22px;
+  font-weight: bold;
+  color: #444;
+  white-space: nowrap;
+}
+
+.search-input {
+  flex: 1;
+  height: 38px;
+  border: none;
+  outline: none;
+  padding: 0 10px;
+  font-size: 18px;
+  box-sizing: border-box;
+}
+
+.friends-list {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.friend-row-shell {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 12px solid #bdbdbd;
+  background: #d7d7d7;
+}
+
+.remove-friend-btn {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 140px;
+  height: 100%;
+  border: none;
+  background: black;
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.friend-card-swipe {
+  position: relative;
+  z-index: 2;
+  transition: transform 0.2s ease;
+  touch-action: pan-y;
+}
+
+.friend-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: #d7d7d7;
+  padding: 18px;
+  box-sizing: border-box;
+  min-height: 140px;
+}
+
+.friend-icon {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: #aaaaaa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.friend-text {
+  line-height: 1.2;
+}
+
+.friend-name,
+.friend-info {
+  font-size: 22px;
+  font-weight: bold;
+  color: black;
+}
+
+.friends-empty {
+  padding: 24px;
+  font-size: 20px;
+  font-weight: bold;
+  color: #666;
+}
+
+.friends-bottom {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 22px 0;
+}
+
+.add-btn {
+  width: 92px;
+  height: 92px;
+  border: none;
+  border-radius: 50%;
+  background: black;
+  color: white;
+  font-size: 52px;
+  font-weight: bold;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.player-photo {
+  width: 125px;
+  height: 125px;
+  border-radius: 50%;
+  background: black;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-weight: bold;
+  line-height: 1.1;
+  flex-shrink: 0;
+}

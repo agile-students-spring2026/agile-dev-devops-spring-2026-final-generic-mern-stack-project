@@ -168,15 +168,10 @@ function CreateProjectForm() {
       </nav>
 
       <div className="top-nav">
-        <span
-          className="nav-link"
-          onClick={() => navigate("/devdash")}
-          style={{ cursor: "pointer" }}
-        >
-          Dashboard
-        </span>
+        
       </div>
       <div className="create-project-header">Create a New Project!</div>
+      <main className="devMain">
       <div className="create-peoject-container">
         <form onSubmit={handleSubmit} className="create-peoject-form">
           <div className="info-container">
@@ -305,6 +300,7 @@ function CreateProjectForm() {
           </div>
         </form>
       </div>
+      </main>
     </div>
   );
 }

@@ -5,6 +5,10 @@ import AppLayout from "./AppLayout";
 
 function DevLog() {
   const navigate = useNavigate();
+  const project = {
+    name: "My Project",
+    lastUpdated: "03/30/2026",
+  };
 
   return (
     <AppLayout>
@@ -16,8 +20,8 @@ function DevLog() {
         <div className="devHeader">
           <div className="headerText">
             <p className="welcome">Welcome to</p>
-            <h1>My Project</h1>
-            <p className="lastUpdated">Last updated: mm/dd/yyyy</p>
+            <h1>{project.name}</h1>
+            <p className="lastUpdated">Last updated: {project.lastUpdated}</p>
           </div>
 
           <img src={projectImg} alt="Project Icon" className="projIcon" />

@@ -55,6 +55,14 @@ body {
   letter-spacing: 0.5px;
 }
 
+.devMain {
+  flex: 1;
+  padding: 40px;
+  background: #f3f4f6;
+  display: flex;
+  justify-content: center;
+}
+
 .top-nav {
   background-color: var(--dark-eggplant);
   padding: 15px 24px 0 24px;

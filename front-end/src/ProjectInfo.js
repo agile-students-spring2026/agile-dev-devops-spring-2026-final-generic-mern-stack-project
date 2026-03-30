@@ -4,7 +4,26 @@ import { useNavigate } from "react-router-dom";
 
 function ProjectInfo() {
   const navigate = useNavigate();
-
+  const project = {
+    name: "My Project",
+    lastUpdated: "03/30/2026",
+    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum euismod non lacus vel congue. Lorem ipsum dolor sit amet, consectetur.",
+    genre: "Action",
+    tags: ["Horror", "2D"],
+    status: "PUBLISHED",
+  };
+  const devLogs = [
+  {
+    id: 23413,
+    author: "@teammember",
+    content: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum euismod non lacus vel congue. Lorem ipsum dolor sit amet, consectetur.",
+  },
+];
+  const feedback = {
+  title: "Form Title",
+  status: "Ongoing",
+  responses: 45,
+};
   return (
     <div className="container">
       <nav className="nav">
@@ -21,8 +40,8 @@ function ProjectInfo() {
             <div className="projHeader">
               <div className="headerText">
                 <p className="welcome">Welcome to</p>
-                <h1>My Project</h1>
-                <p className="lastUpdated">Last updated: mm/dd/yyyy</p>
+                <h1>{project.name}</h1>
+                <p className="lastUpdated">Last updated: {project.lastUpdated}</p>
               </div>
 
               <img src={projectImg} alt="Project Icon" className="projIcon" />
@@ -31,18 +50,19 @@ function ProjectInfo() {
             <section className="projectSection">
               <h2>Project Info</h2>
               <p>
-                <strong>Description:</strong> Lorem ipsum dolor sit amet,
-                consectetur adipiscing elit. Vestibulum euismod non lacus vel
-                congue. Lorem ipsum dolor sit amet, consectetur.
+                <strong>Description:</strong> {project.description}
               </p>
+
               <p>
-                <strong>Genre:</strong> Action
+                <strong>Genre:</strong> {project.genre}
               </p>
+
               <p>
-                <strong>Tag:</strong> Horror, 2D
+                <strong>Tag:</strong> {project.tags.join(", ")}
               </p>
+
               <p>
-                <strong>Status:</strong> PUBLISHED
+                <strong>Status:</strong> {project.status}
               </p>
 
               <button className="plainButton" onClick={() => navigate("/editProjectInfo")}>Edit project info</button>
@@ -52,17 +72,17 @@ function ProjectInfo() {
             <section className="projectSection">
               <h2>Developer Logs</h2>
               <div className="logSection">
-                <p className="logNum">
-                  <strong>Dev Log</strong> #23413
-                </p>
-                <p className="logAuthor">
-                  <strong>Submitted by:</strong> @teammember
-                </p>
-                <p>
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                  Vestibulum euismod non lacus vel congue. Lorem ipsum dolor sit
-                  amet, consectetur.
-                </p>
+                {devLogs.map((log) => (
+                  <div key={log.id} className="logSection">
+                    <p className="logNum">
+                      <strong>Dev Log</strong> #{log.id}
+                    </p>
+                    <p className="logAuthor">
+                      <strong>Submitted by:</strong> {log.author}
+                    </p>
+                    <p>{log.content}</p>
+                  </div>
+                ))}
               </div>
 
               <button
@@ -76,11 +96,11 @@ function ProjectInfo() {
             <section className="projectSection">
               <h2>Feedback</h2>
               <div className="feedbackSection">
-                <div className="formTitle">Form Title</div>
+                <div className="formTitle">{feedback.title}</div>
 
                 <div className="formStats">
-                  <span>Status: Ongoing</span>
-                  <span>Responses: 45</span>
+                  <span>Status: {feedback.status}</span>
+                  <span>Responses: {feedback.responses}</span>
                 </div>
 
                 <div className="feedbackActions">

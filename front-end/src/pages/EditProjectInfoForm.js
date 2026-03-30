@@ -23,7 +23,6 @@ const genreOption = [
   { value: "Strategy", label: "Strategy" },
 ];
 
-//hard code data (temp)
 const projectData = {
   title: "Dreamwalker",
   description: "A narrative puzzle game ...",
@@ -187,17 +186,9 @@ function EditProjectInfo() {
         <div className="logo">[ LOGO ]</div>
       </nav>
 
-      <div className="top-nav">
-        <span
-          className="nav-link"
-          onClick={() => navigate("/project")}
-          style={{ cursor: "pointer" }}
-        >
-          Project_Name
-        </span>
-      </div>
+      
       <div className="create-project-header">Edit Project Information</div>
-
+      <main className="devMain">
       <div className="create-peoject-container">
         <form onSubmit={handleSubmit} className="create-peoject-form">
           <div className="info-container">
@@ -326,6 +317,7 @@ function EditProjectInfo() {
           </div>
         </form>
       </div>
+      </main>
     </div>
   );
 }

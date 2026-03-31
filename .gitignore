@@ -85,6 +85,8 @@ jspm_packages/
 # Results of React build script
 build/
 **/build/
+dist/
+**/dist/
 
 # React dependencies
 .pnp
@@ -119,6 +121,9 @@ typings/
 
 # next.js build output
 .next
+
+# Frontend build output
+front-end/dist/
 
 
 ## Emacs artefacts ##

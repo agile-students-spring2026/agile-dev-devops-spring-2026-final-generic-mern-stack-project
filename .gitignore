@@ -127,3 +127,9 @@ typings/
 ## Jekyll artifacts
 **/.jekyll-cache
 **/_site/
+
+## editor files
+.cursor/
+
+# Vite
+.vite/

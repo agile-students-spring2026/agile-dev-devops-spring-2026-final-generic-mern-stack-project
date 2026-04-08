@@ -1,19 +1,63 @@
-# Project Repository
+# Student Expense Trackr
 
-This repository will be used for team projects.
+Trackr is an expense tracking app built for students, by students. Trackr helps you log your spending, set budgets, and start building smarter money habits, all in one place.
 
-Several sets of instructions are included in this repository. They should each be treated as separate assignments with their own due dates and sets of requirements.
+## Product Vision Statement
 
-1. See the [App Map & Wireframes](instructions-0a-app-map-wireframes.md) and [Prototyping](./instructions-0b-prototyping.md) instructions for the requirements of the initial user experience design of the app.
+For students who want to take control of their finances, Trackr is a simple and intuitive expense tracking app that makes it easy to monitor spending, manage budgets, and grow financial awareness.
 
-1. Delete the contents of this file and replace with the contents of a proper README.md, as described in the [project setup instructions](./instructions-0c-project-setup.md)
+---
 
-1. See the [Sprint Planning instructions](instructions-0d-sprint-planning.md) for the requirements of Sprint Planning for each Sprint.
+## Core Team
 
-1. See the [Front-End Development instructions](./instructions-1-front-end.md) for the requirements of the initial Front-End Development.
+| Name | GitHub | 
+|------|--------|
+| Sean Alliman  |[@seana12](https://github.com/seana12)|
+| Chinwe Otti |[@chinweot](https://github.com/chinweot) |
+| Nebiyu Ayele |[@nebiyu01](https://github.com/nebiyu01) |
+| Shreya Dharayan|[@sd4994](https://github.com/sd4994)|
+| Shuhan Ge|[@gshm446](https://github.com/gshm446) |
 
-1. See the [Back-End Development instructions](./instructions-2-back-end.md) for the requirements of the initial Back-End Development.
+---
 
-1. See the [Database Integration instructions](./instructions-3-database.md) for the requirements of integrating a database into the back-end.
+## About Trackr
 
-1. See the [Deployment instructions](./instructions-4-deployment.md) for the requirements of deploying an app.
+Trackr started as a class project for an Agile Software Development and DevOps course at NYU. We wanted to build something that solved a problem we face as students, keeping track of where our money goes. Most budgeting apps feel overwhelming or are built for people with full-time salaries. Trackr is different: it's student-friendly, and designed to grow with you.
+
+Trackr is scoped for a team of 4-5 developers to build within one semester. Each core feature is separable which makes the work easy to delegate and work on sprint by sprint.
+
+The initial MVP will focus on the following core features:
+
+- Account creation and secure login/logout
+- Adding, viewing, and managing expenses
+- Categorising expenses for better organisation
+- Viewing a full expense list with individual expense details
+- A budgeting tool to set income, fixed costs, and spending limits
+
+These features establish the foundation of the Trackr experience.
+
+---
+
+## Contributing
+
+ Please read our [CONTRIBUTING.md](CONTRIBUTING.md) document.
+
+---
+
+## Building and Testing
+
+*Instructions for building and testing the project will be updated as the project progresses.*
+
+---
+
+## Relevant Documents
+- [UX Design & Wireframes](UX-DESIGN.md)
+- [Contributing Guidelines](CONTRIBUTING.md)
+
+---
+
+## Links
+
+- [Project Repository](https://github.com/agile-students-spring2026/final-student_expense_tracker)
+
+

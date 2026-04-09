@@ -1,0 +1,92 @@
+.submit-page {
+  min-height: 100vh;
+  padding: 20px 16px 92px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+.submit-page .back-button {
+  align-self: flex-start;
+  background: none;
+  border: none;
+  color: var(--text-main);
+  font-size: 1.5rem;
+  cursor: pointer;
+  margin-bottom: 14px;
+}
+
+.submit-title {
+  font-size: 2.28rem;
+  font-weight: 400;
+  color: var(--text-main);
+}
+
+.submit-subtitle {
+  font-size: 0.8rem;
+  color: var(--accent-deep);
+  margin-bottom: 18px;
+}
+
+.submit-card {
+  display: flex;
+  flex-direction: column;
+  padding: 15px;
+  background: var(--bg-soft);
+  border-radius: var(--radius-soft);
+}
+
+.card-title {
+  font-weight: 400;
+  font-size: 1.1rem;
+  color: var(--text-main);
+}
+
+.card-subtitle {
+  color: var(--text-muted);
+  font-size: 0.86rem;
+  padding-top: 5px;
+}
+
+.submit-form {
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.submit-input {
+  padding: 12px 13px;
+  border: none;
+  border-bottom: 2px solid var(--accent-soft);
+  outline: none;
+  background: var(--bg-surface);
+  color: var(--text-main);
+  border-radius: 0;
+}
+
+.submit-input:focus {
+  border-bottom-color: var(--accent);
+}
+
+.submit-input::placeholder {
+  color: var(--text-muted);
+}
+
+.submit-button {
+  color: var(--white);
+  background: var(--accent);
+  border: none;
+  padding: 11px 14px;
+  margin-top: 4px;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  border-radius: var(--radius-soft);
+}
+
+.submit-button:disabled {
+  background: #8a5f63;
+  border-color: #8a5f63;
+  cursor: not-allowed;
+}

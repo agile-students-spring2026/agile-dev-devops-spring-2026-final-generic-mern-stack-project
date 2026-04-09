@@ -1,0 +1,189 @@
+.article-page {
+  padding: 22px 16px 92px;
+  min-height: calc(100vh - 72px);
+}
+
+.back-button {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--text-main);
+  cursor: pointer;
+  padding: 0;
+  margin-bottom: 14px;
+  text-decoration: none;
+}
+
+.back-button:hover {
+  opacity: 0.7;
+}
+
+.article-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.article-image {
+  width: 100%;
+  height: 250px;
+  background-color: #d7d7d1;
+  object-fit: cover;
+  border-radius: var(--radius-soft);
+}
+
+.article-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.source-name {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.bookmark-btn {
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: var(--text-main);
+  cursor: pointer;
+  padding: 0;
+}
+
+.bookmark-btn:hover {
+  color: var(--accent);
+}
+
+.bookmark-btn:hover {
+  opacity: 0.7;
+}
+
+.article-title {
+  font-size: 2.34rem;
+  font-weight: 400;
+  line-height: 1.14;
+  margin: 0;
+  margin-bottom: 8px;
+}
+
+.article-meta {
+  display: flex;
+  gap: 20px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.author {
+  font-weight: 600;
+}
+
+.date {
+  color: var(--text-muted);
+}
+
+.analysis-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background-color: var(--bg-soft);
+  padding: 16px;
+  border-radius: var(--radius-soft);
+}
+
+.analysis-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.analysis-row-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.analysis-label {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-main);
+}
+
+.analysis-value {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent-deep);
+}
+
+.analysis-slider {
+  position: relative;
+  width: 100%;
+  height: 14px;
+}
+
+.analysis-track {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: rgba(192, 13, 31, 0.22);
+  transform: translateY(-50%);
+}
+
+.analysis-marker {
+  position: absolute;
+  top: 50%;
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 8px solid var(--accent);
+  transform: translate(-50%, -70%);
+}
+
+.article-content {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-main);
+}
+
+.article-content p {
+  margin: 0;
+}
+
+.article-loading,
+.article-error {
+  font-size: 16px;
+  color: var(--text-main);
+}
+
+/* Highlight colors for bias indicators */
+.highlight {
+  padding: 1px 3px;
+}
+
+.highlight-tone-0 {
+  background-color: #f1c7bf;
+}
+
+.highlight-tone-1 {
+  background-color: #edd8b0;
+}
+
+.highlight-tone-2 {
+  background-color: #e4d8b4;
+}
+
+.highlight-tone-3 {
+  background-color: #e6cfca;
+}
+
+.highlight-tone-4 {
+  background-color: #f2d8d3;
+}

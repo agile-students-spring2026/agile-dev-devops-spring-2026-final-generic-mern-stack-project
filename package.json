@@ -1,0 +1,21 @@
+{
+  "name": "final-subparallel",
+  "version": "1.0.0",
+  "description": "VocabLearn is a full-stack application that allows users to learn and practice new words to expand their vocabulary.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "nodemon": "^3.1.14",
+    "react-burger-menu": "^3.1.0",
+    "react-router-dom": "^7.13.1"
+  },
+  "devDependencies": {
+    "c8": "^11.0.0",
+    "chai": "^6.2.2",
+    "mocha": "^11.7.5"
+  }
+}

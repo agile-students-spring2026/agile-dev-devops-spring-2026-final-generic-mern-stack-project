@@ -103,7 +103,7 @@ docker compose down
 ```
 
 
-### 4) Run back-end unit tests
+### 5) Run back-end unit tests
 
 From [back-end](back-end):
 
@@ -113,7 +113,7 @@ Run command:
 npm run test
 ```
 
-### 5) Run code coverage for back-end (c8)
+### 6) Run code coverage for back-end (c8)
 
 From [back-end](back-end):
 

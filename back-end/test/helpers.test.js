@@ -127,7 +127,6 @@ describe('normalizeEvidenceLines',()=>{
     expect(result).to.deep.equal([])
   })
 
-
   it('should normalize string entries into evidence line objects', function () {
     const result = normalizeEvidenceLines(
       ['outrageous'],
@@ -136,6 +135,17 @@ describe('normalizeEvidenceLines',()=>{
 
     expect(result[0].quote).to.equal('outrageous')
     expect(result[0].taxonomyTag).to.equal('lexical-distortion')
+  })
+
+  it('should return null indices when evidence quote is not found in article text', function () {
+    const result = normalizeEvidenceLines(
+      ['missing phrase'],
+      'This article text does not contain the quote.'
+    )
+
+    expect(result[0].quote).to.equal('missing phrase')
+    expect(result[0].startIndex).to.equal(null)
+    expect(result[0].endIndex).to.equal(null)
   })
 
 })

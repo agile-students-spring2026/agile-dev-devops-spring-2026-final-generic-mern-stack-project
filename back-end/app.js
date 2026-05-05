@@ -45,13 +45,13 @@ app.get('/health', (req, res) => {
 })
 
 //authentication
-app.use('/api/auth', authRouter)
+app.use('/auth', authRouter)
 
 //articles
-app.use('/api/articles', articlesRouter)
+app.use('/articles', articlesRouter)
 
 //analyze
-app.use('/api/analyze', analyzeRouter)
+app.use('/analyze', analyzeRouter)
 
 
 

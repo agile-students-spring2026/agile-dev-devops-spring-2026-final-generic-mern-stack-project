@@ -3,7 +3,6 @@ import mongoose from'mongoose'
 const Schema = mongoose.Schema
 import bcrypt from 'bcryptjs'
 import jwt from 'jsonwebtoken'
-import jwtStrategy from'../config/jwt-config.js' // import setup options for using JWT in passport
 
 // this is our mongoose model for a user
 const UserSchema = new Schema({
@@ -71,7 +70,7 @@ UserSchema.methods.generateJWT = function () {
   return jwt.sign(
     {
       id: this._id,
-      username: this.username,
+      username: this.name,
       exp: parseInt(exp.getTime() / 1000),
     },
     process.env.JWT_SECRET
@@ -81,7 +80,7 @@ UserSchema.methods.generateJWT = function () {
 // return the user information without sensitive data
 UserSchema.methods.toAuthJSON = function () {
   return {
-    username: this.username,
+    username: this.name,
     token: this.generateJWT(),
   }
 }

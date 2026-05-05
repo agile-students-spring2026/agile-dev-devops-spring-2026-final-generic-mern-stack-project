@@ -44,7 +44,7 @@ router.post('/signup', async(req, res) => {
       console.error(`Failed to save user: ${err}`)
       res.status(500).json({
         success: false,
-        message: 'User already exists.',
+        message: 'Failed to create user.',
         error: err,
       })
       return

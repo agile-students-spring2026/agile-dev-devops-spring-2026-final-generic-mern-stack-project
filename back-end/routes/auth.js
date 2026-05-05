@@ -158,38 +158,4 @@ router.post('/reset-password', async (req, res) => {
   }
 })
 
-// User submits the token from link and a new password
-router.post('/reset-password', async (req, res) => {
-  const {token, email, newPassword} = req.body
-
-  if (!token || !email || !newPassword) {
-    return res.status(400).json({success: false, message: 'Token, email and new password are required.'})
-  }
-
-  try {
-    // Hash incoming raw token vs what's stored
-    const hashedToken = crypto.createHash('sha256').update(token).digest('hex')
-
-    const user = await User.findOne({
-      email,
-      resetPasswordToken: hashedToken,
-      resetPasswordExpires: {$gt: Date.now()}, // Make sure token is not expired
-    })
-
-    if (!user) {
-      return res.status(400).json({success: false, message: 'Invalid or expired reset token.'})
-    }
-
-    // Set new password now that we verified
-    user.password = newPassword
-    user.resetPasswordToken = null
-    user.resetPasswordExpires = null
-    await user.save()
-
-    return res.status(200).json({success: true, message: 'Password has been reset successfully.'})
-  } catch (err) {
-    console.error('Reset password error:', err)
-    return res.status(500).json({success: false, message: 'Server error.', error: err})
-  }
-})
 export default router

@@ -21,6 +21,7 @@ function ArticleCard({
 
   // Sync local star state when parent updates isBookmarked
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setSaved(isBookmarked)
   }, [isBookmarked])
   const navigate = useNavigate();

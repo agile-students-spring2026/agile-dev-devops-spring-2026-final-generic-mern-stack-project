@@ -6,7 +6,6 @@ import './ForgotPasswordPage.css'
 function ForgotPasswordPage() {
   const navigate = useNavigate()
   const [email, setEmail] = useState('')
-  const [message, setMessage] = useState('')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
 

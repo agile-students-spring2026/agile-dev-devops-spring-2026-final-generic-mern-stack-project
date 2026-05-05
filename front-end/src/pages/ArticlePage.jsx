@@ -37,7 +37,6 @@ export default function ArticlePage() {
   const [analysisSubmitting, setAnalysisSubmitting] = useState(false)
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false)
   const [deleting, setDeleting] = useState(false)
-  const [analysisSaveError, setAnalysisSaveError] = useState(false)
   const [analysisSaved, setAnalysisSaved] = useState(false)
 
   const handleSaveArticle = async () => {
@@ -49,7 +48,7 @@ export default function ArticlePage() {
       const body = {  articleId: id }
      
 
-      const data = await apiRequest(endpoint, {
+      await apiRequest(endpoint, {
         method: 'POST',
         body: JSON.stringify(body),
       })
@@ -218,7 +217,7 @@ export default function ArticlePage() {
             setUserSentimentLabel(a.sentimentLabel || 'Neutral')
             setUserSentimentScore(a.sentimentScore ?? 0)
           }
-        } catch (_) {
+        } catch {
           //none yet
         }
       } catch (err) {

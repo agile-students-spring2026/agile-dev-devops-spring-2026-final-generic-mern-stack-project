@@ -4,7 +4,6 @@ import { preprocessText } from '../services/scrapeArticle.js'
 import {getNormalizedHttpUrl } from '../routes/analyze.js'
 
 
-
 describe('preprocessText', () => {
   it('should collapse extra whitespace', () => {
     const result = preprocessText('hello   world\n\n test')
@@ -120,7 +119,6 @@ describe('getNormalizedHttpUrl', () => {
   })
 })
 
-
 describe('normalizeEvidenceLines',()=>{
   it('should return an empty array when evidenceLines is not an array', function () {
     const result = normalizeEvidenceLines(null, 'Some article text here.')
@@ -137,15 +135,15 @@ describe('normalizeEvidenceLines',()=>{
     expect(result[0].taxonomyTag).to.equal('lexical-distortion')
   })
 
-  it('should return null indices when evidence quote is not found in article text', function () {
+  it('should leave indices undefined when evidence quote is not found in article text', function () {
     const result = normalizeEvidenceLines(
       ['missing phrase'],
       'This article text does not contain the quote.'
     )
 
     expect(result[0].quote).to.equal('missing phrase')
-    expect(result[0].startIndex).to.equal(null)
-    expect(result[0].endIndex).to.equal(null)
+    expect(result[0].startIndex).to.be.undefined
+    expect(result[0].endIndex).to.be.undefined
   })
 
 })

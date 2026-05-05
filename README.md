@@ -1,5 +1,9 @@
 # News Bias Comparison App
 
+![CI](https://github.com/agile-students-spring2026/final-unincited/actions/workflows/ci.yml/badge.svg)
+![Node](https://img.shields.io/badge/node-20+-blue)
+![Release](https://img.shields.io/badge/release-v1.0-blue)
+![Production](https://img.shields.io/badge/production-live-green)
 
 ## Description
 
@@ -22,7 +26,7 @@ Users will be able to create an account, submit an article for analysis, view re
 | Mumu Li             | [@n3xta](https://github.com/n3xta) |
 | Andy Liu            | [@andy8259](https://github.com/andy8259)|
 | Dana Pantoja-Campa  | [@danapantoja](https://github.com/danapantoja) |
-| Uma Patel           |  [@umapaterl5](https://github.com/umapatel5)|
+| Uma Patel           |  [@umapatel5](https://github.com/umapatel5)|
 | Kevin Pham          | [@knp4830](https://github.com/knp4830) |
 
 
@@ -39,6 +43,7 @@ The News Bias Comparison App aims to provide users with tools to better understa
 
 - Node.js 20+ and npm
 - Git
+- Docker Desktop, optional for containerized setup
 
 ### 1) Clone and install dependencies
 
@@ -62,7 +67,7 @@ Create a file at [back-end/.env](back-end/.env) with private values.
 - `JWT_EXP_DAYS`: Token expiration
 - `CLIENT_URL`: front-end URL (default `http://localhost:5173`).
 - `PORT`: API port (default `3000`).
-- `NODE_ENV` : set to 'dev' to run the development database, set to 'test' to run the test database
+- `NODE_ENV` : set to 'dev' to run the development database, set to 'test' to run the test database (automatically changes to test database when running 'npm run test')
 
 Do not commit `.env` files or secrets to version control.
 
@@ -84,25 +89,49 @@ App URLs:
 - Back-end: `http://localhost:3000`
 - Back-end health check: `http://localhost:3000/health`
 
-### 4) Run back-end unit tests
+### 4) Run the project with Docker
 
+This project also includes Docker configuration for running the app in containers.
+
+From the project root, run:
+
+```bash
+docker compose up --build
+```
+
+This starts the front-end, back-end, and Mongodb containers.
+
+To stop containers, run: 
+``` bash
+docker compose down
+```
+### 5) Run back-end unit tests
 From [back-end](back-end):
 
-1. MUST set env variable `NODE_ENV=test` in an env file
-- this allows the test to use a separate database
+1. Ensure environment variables are set (either in a .env file or terminal):
+
+```
+NODE_ENV=test  
+MONGODB_URI_TEST=mongodb://localhost:27017/newsbias-test  
+```
 
 2. run command:
 ```bash
 npm run test
 ```
 
-### 5) Run code coverage for back-end (c8)
+### 6) Run code coverage for back-end (c8)
 
 From [back-end](back-end):
 
-1. MUST set env variable `NODE_ENV=test` in an env file
-- this allows the test to use a separate database
-2. Run command: 
+1. Ensure environment variables are set (either in a .env file or terminal):
+
+```
+NODE_ENV=test  
+MONGODB_URI_TEST=mongodb://localhost:27017/newsbias-test  
+```
+
+2. run command: 
 ```bash 
 npm run coverage
 ```
@@ -122,6 +151,13 @@ This project uses Mocha + Chai for unit tests and c8 for coverage reporting.
 	- `/auth/reset`
 	- `/analyze`
 
+## Deployment
+
+The application is deployed using a CI/CD pipeline.
+
+On successful CI runs, Docker images for both the front-end and back-end are built and pushed to Docker Hub. The production environment pulls the latest images and runs the application using Docker Compose.
+
+Environment variables are securely managed using GitHub Secrets.
 
 ## Other Documentation
 
@@ -134,3 +170,13 @@ This project uses Mocha + Chai for unit tests and c8 for coverage reporting.
 1. See the [Database Integration instructions](./instructions-3-database.md) for the requirements of integrating a database into the back-end.
 
 1. See the [Deployment instructions](./instructions-4-deployment.md) for the requirements of deploying an app.
+
+## Extra credit
+
+1. This project supports Docker deployment with configuration files for running the app in containers.
+
+2. This project uses GitHub Actions for continuous integration
+
+* The CI pipeline runs automatically on:
+	* Pushes to main or master
+	* Pull requests targeting main or master

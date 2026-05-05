@@ -19,9 +19,14 @@ jobs:
         working-directory: back-end
     env:
       NODE_ENV: test
-      MONGODB_URI: ${{ secrets.MONGODB_URI }}
+      MONGODB_URI: mongodb://localhost:27017/newsbias-test
       JWT_SECRET: ${{ secrets.JWT_SECRET }}
       GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+    services:
+      mongo:
+        image: mongo:7
+        ports:
+          - 27017:27017
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -38,7 +43,7 @@ jobs:
         working-directory: front-end
     steps:
       - uses: actions/checkout@v4
-      - name: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 20
       - run: npm ci

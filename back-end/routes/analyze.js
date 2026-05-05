@@ -61,7 +61,7 @@ router.post('/',passport.authenticate('jwt', { session: false }),async(req,res)=
         }
         //llm call
         const analysis = await analyzeWithLLM(articleText)
-        if (analysis.explanation == "LLM analysis failed."){
+        if (analysis.explanation == "LLM analysis failed." || analysis.explanation == "LLM returned invalid JSON."){
             throw new Error("Analysis failed")
         }
         

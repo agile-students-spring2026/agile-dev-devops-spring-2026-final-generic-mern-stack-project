@@ -2,6 +2,7 @@ import express from 'express'
 import passport from 'passport'
 import User from '../models/User.js'
 import Article from '../models/Article.js'
+import UserAnalysis from '../models/UserAnalysis.js'
 const router = express.Router()
 
 
@@ -36,13 +37,13 @@ router.get('/me', passport.authenticate('jwt', { session: false }), async(req, r
       savedArticles: user.savedArticles,
       submittedArticles: user.submittedArticles,
     })
-}catch(error){
-  return res.status(500).json({
-      message: 'Error fetching user articles',
-      error: err.message,
-    })
+  } catch(error){
+      return res.status(500).json({
+          message: 'Error fetching user articles',
+          error: error.message,
+        })
 
-}
+  }
 })
 
 router.post('/save', passport.authenticate('jwt', { session: false }),async(req, res) => {
@@ -135,6 +136,65 @@ router.get('/:id', passport.authenticate('jwt', { session: false }),async(req, r
     message: 'Found article',
     article,
   })
+})
+
+// Submit or update user analysis for an article
+router.post('/:id/analysis', passport.authenticate('jwt', { session: false }), async(req, res) => {
+  try {
+    const { biasLabel, biasScore, userEvidenceLines, sentimentLabel, sentimentScore } = req.body
+    const articleId = req.params.id
+    const userID = req.user._id
+
+    const analysis = await UserAnalysis.findOneAndUpdate(
+      { articleId, userID },
+      { biasLabel, biasScore, userEvidenceLines, sentimentLabel, sentimentScore, updatedAt: Date.now() },
+      { upsert: true, new: true }
+    )
+
+    return res.status(200).json({ success: true, analysis })
+  } catch (err) {
+    return res.status(500).json({ message: 'Error saving analysis', error: err.message })
+  }
+})
+
+router.get('/:id/analysis/me', passport.authenticate('jwt', { session: false }), async(req, res) => {
+  try {
+    const analysis = await UserAnalysis.findOne({ 
+      articleId: req.params.id,
+      userID: req.user._id
+    })
+    return res.status(200).json({ analysis: analysis || null })
+  } catch (err) {
+    return res.status(500).json({ message: 'Error fetching analysis', error: err.message })
+  }
+})
+
+router.get('/:id/analysis', passport.authenticate('jwt', { session: false }), async(req, res) => {
+  try {
+    const analyses = await UserAnalysis.find({ articleId: req.params.id }).populate('userID', 'name')
+    return res.status(200).json({ analyses })
+  } catch (err) {
+    return res.status(500).json({ message: 'Error fetching analyses', error: err.message })
+  }
+})
+
+router.delete('/:id', passport.authenticate('jwt', { session: false }), async(req, res) => {
+  try {
+    const article = await Article.findById(req.params.id)
+    if (!article) {
+      return res.status(404).json({ message: 'Article not found' })
+    }
+    if (String(article.submittedBy) !== String(req.user._id)) {
+      return res.status(403).json({ message: 'You can only delete your own articles'})
+    }
+    await Article.findByIdAndDelete(req.params.id)
+    await User.findByIdAndUpdate(req.user._id, {
+      $pull: { submittedArticles: req.params.id}
+    })
+    return res.status(200).json({ success: true, message: 'Article deleted'})
+  } catch (err) {
+    return res.status(500).json({ message: 'Error deleting article', error: err.message })
+  }
 })
 
 export default router

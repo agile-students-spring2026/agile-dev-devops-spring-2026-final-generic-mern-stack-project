@@ -49,6 +49,7 @@ export const AuthProvider = ({ children }) => {
 // useAuth is a custom hook that wraps useContext(AuthContext).  Exporting it
 // means other components only need to import { useAuth } rather than importing
 // both useContext and AuthContext separately.
+// eslint-disable-next-line react-refresh/only-export-components
 export const useAuth = () => useContext(AuthContext)
 
 export default AuthContext

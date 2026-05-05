@@ -1,30 +1,57 @@
+# This runs the CI and tests for the project.
 name: CI
 
-on: 
+# Whenever someone pushes onto the main or master the workflow will run
+on:
   push:
-    branches: [master]
+    branches: [main, master]
   pull_request:
-    branches: [master]
+    branches: [main, master]
 
+# Backend Workflow
+# Installs dependencies and runs tests for the backend
+# Specifically Ubuntu VM checks code and installs Node, then runs the npm ci and npm test
 jobs:
-  backend-tests:
+  backend:
     runs-on: ubuntu-latest
-
     defaults:
-      run: 
+      run:
         working-directory: back-end
-
+    env:
+      NODE_ENV: test
+      MONGODB_URI_TEST: mongodb://localhost:27017/newsbias-test
+      JWT_SECRET: test-secret-for-ci
+      JWT_EXP_DAYS: 30
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+    services:
+      mongo:
+        image: mongo:7
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --eval \"db.adminCommand('ping')\""
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Set up Node
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: 22
-      
-      - name: Install dependencies 
-        run: npm install
+          node-version: 20
+      - run: npm install
+      - run: npm test
 
-      - name: Run auth tests
-        run: npx mocha "test/auth.test.js"
+# This should run parallel with the backend then runs ESLint and does Vite build
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: front-end
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --legacy-peer-deps
+      - run: npm run lint
+      - run: npm run build
